@@ -1,0 +1,29 @@
+.navbar {
+    width: 100%;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 123, 255, 0.8),
+        rgba(0, 200, 255, 0.8)
+    );
+    backdrop-filter: blur(4px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.phone-link {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.phone-link:hover {
+    color: #ffe600;
+}
