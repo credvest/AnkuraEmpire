@@ -1,0 +1,88 @@
+.footer-container {
+    background-size: cover;
+    background-position: center;
+    padding: 40px;
+    color: white;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-left {
+    flex: 1;
+    max-width: 50%;
+}
+
+.left-image {
+    width: 200px;
+    height: 200px;
+}
+
+.margin-bottom-large {
+    margin-bottom: 116px;
+}
+
+.phone-section {
+    margin-bottom: 40px;
+}
+
+.phone-number {
+    color: #fff;
+    text-decoration: none;
+}
+
+.footer-right {
+    flex: 1;
+    max-width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border: 1px dotted #dfc393;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.footer-form input {
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+}
+
+.submit-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.submit-section button {
+    padding: 10px 20px;
+    border: none;
+    background: #fb9925;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.icons {
+    display: flex;
+    gap: 10px;
+}
+
+.icons img {
+    width: 24px;
+    height: 24px;
+}
+
+.bottom-icon {
+    margin-top: 20px;
+    width: 50px;
+    height: 50px;
+}

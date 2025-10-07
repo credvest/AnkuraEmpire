@@ -3,11 +3,12 @@
     padding: 12px 20px;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: flex-start; /* keep content on left side */
     background: linear-gradient(
         90deg,
-        rgba(0, 123, 255, 0.8),
-        rgba(0, 200, 255, 0.8)
+        rgba(251, 153, 37, 1),
+        rgba(98, 76, 48, 0.7),
+        rgba(18, 36, 54, 0.9)
     );
     backdrop-filter: blur(4px);
     position: fixed;
@@ -17,8 +18,11 @@
 }
 
 .phone-link {
+    display: flex;
+    align-items: center; /* icon + text centered vertically */
+    gap: 8px;
     color: #fff;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: bold;
     text-decoration: none;
     transition: color 0.3s ease;
@@ -26,4 +30,15 @@
 
 .phone-link:hover {
     color: #ffe600;
+}
+
+.phone-icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+.phonenum {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 400;
+    font-size: 12px;
 }

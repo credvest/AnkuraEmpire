@@ -1,0 +1,41 @@
+.main-container {
+    width: 80%;
+    margin: 0 auto;
+    display: flex;
+    gap: 20px; /* minimum gap */
+}
+
+.left-side,
+.right-side {
+    flex: 1; /* equal width */
+}
+
+.left-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.left-side h2 {
+    margin-bottom: 12px;
+}
+
+.left-side p {
+    margin-bottom: 10px;
+}
+
+.left-side button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.right-side img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}

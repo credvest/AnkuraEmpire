@@ -1,0 +1,23 @@
+.condstyle-container {
+    background-color: #051f33;
+}
+.cond-style {
+    width: 100%;
+    height: 516px;
+    background-size: cover;
+    background-position: center;
+    object-fit: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cond-text {
+    color: white;
+    font-size: 45px;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: "Poppins", sans-serif;
+    letter-spacing: 10px;
+}

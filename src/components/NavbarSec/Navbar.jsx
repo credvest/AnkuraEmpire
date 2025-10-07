@@ -6,7 +6,7 @@ const Navbar = () => {
         <nav className="navbar">
             <a href="tel:+911234567890" className="phone-link">
                 <img src={phoneIcon} alt="Call" className="phone-icon" />
-                +91 9036180731
+                <p className="phonenum"> +91 9036180731</p>
             </a>
         </nav>
     );

@@ -1,0 +1,62 @@
+.hero {
+    position: relative; /* needed for overlay positioning */
+    width: 100%;
+    height: 100vh; /* full screen height */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Transparent black overlay */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* black with 50% opacity */
+    z-index: 1;
+}
+
+.hero-box {
+    /*  border: 2px solid red;  red border for both divs */
+    padding: 16px;
+    color: white;
+
+    position: relative; /* keep above overlay */
+    z-index: 2;
+}
+
+.hero-box1 {
+    display: flex;
+    justify-content: flex-end; /* push icon to right side */
+    align-items: center;
+}
+
+.hero-icon1 {
+    width: 270px;
+    height: 270px;
+    object-fit: contain;
+}
+
+.hero-box2 {
+    margin-top: 7px;
+    margin-left: 170px;
+    text-align: left;
+}
+
+.hero-title {
+    font-size: 36px;
+    font-weight: 300;
+    margin-bottom: 16px;
+    font-family: "Poppins", sans-serif;
+}
+.hero-subtitle {
+    font-size: 64px;
+    font-weight: 600;
+    font-family: "Poppins", sans-serif;
+}

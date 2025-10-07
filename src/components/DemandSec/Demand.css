@@ -1,0 +1,44 @@
+.demand-style {
+    position: relative;
+    width: 100%;
+    height: 198px;
+    /* background-image: url("your-image.jpg"); make sure your image is set here */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* to keep overlay inside */
+}
+
+/* the overlay layer */
+.demand-style::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* overlay color */
+    z-index: 1;
+}
+
+/* text stays above the overlay */
+.demand-text,
+.demand-text1 {
+    position: relative;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    z-index: 2;
+    font-family: "Montserrat", sans-serif;
+    text-transform: capitalize;
+}
+
+.demand-text {
+    font-size: 24px;
+}
+
+.demand-text1 {
+    font-size: 40px;
+}
