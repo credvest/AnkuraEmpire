@@ -1,13 +1,26 @@
 import React, { useState } from "react";
 import "./ImageCarousel.css";
-import lavishC1 from "../../assets/images/UrbanLux1.png";
-import lavishC2 from "../../assets/images/UrbanLux2.png";
-import lavishC3 from "../../assets/images/UrbanLux3.png";
-import leftarrow from "../../assets/images/leftarrow.webp";
-import rightarrow from "../../assets/images/rightarrow.webp";
+import lavishC1 from "../../assets/images/UrbanLux1.webp";
+import lavishC2 from "../../assets/images/UrbanLux2.webp";
+import lavishC3 from "../../assets/images/UrbanLux3.webp";
+import leftarrow from "../../assets/images/lefty.png";
+import rightarrow from "../../assets/images/right.png";
 
 const ImageCarousel = () => {
-    const images = [lavishC1, lavishC2, lavishC3];
+    const images = [
+        {
+            src: lavishC1,
+            alt: "Modern, open-air clubhouse entrance with floor-to-ceiling glass, concrete floors, and lounge seating.",
+        },
+        {
+            src: lavishC2,
+            alt: "Elegant bedroom featuring a modern light fixture, built-in desk, and sliding glass doors with an outside view.",
+        },
+        {
+            src: lavishC3,
+            alt: "Contemporary living room with a feature accent wall, mounted TV, light wood console, and round dining area.",
+        },
+    ];
 
     const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -55,8 +68,8 @@ const ImageCarousel = () => {
                         return (
                             <img
                                 key={index}
-                                src={image}
-                                alt={`Carousel ${index + 1}`}
+                                src={image.src}
+                                alt={image.alt}
                                 className={`carousel-image ${position}`}
                             />
                         );

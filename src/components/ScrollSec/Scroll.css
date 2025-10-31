@@ -1,0 +1,70 @@
+.scrollable-container {
+    position: fixed;
+    bottom: 1%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    border: 1px solid black;
+    background-color: #051f33;
+    padding: 15px 20px;
+    border-radius: 10px;
+    gap: 20px;
+    z-index: 1000;
+    border: 1px solid #fb9925;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    color: #fb9925;
+    font-family: "Open Sans", sans-serif;
+}
+.call-txt {
+    color: #fb9925;
+}
+
+.scrollable-item {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.scrollable-item:hover {
+    transform: scale(1.08);
+}
+
+.scrollable-item img {
+    width: 20px;
+    height: 20px;
+
+    margin-right: 10px;
+}
+.call-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none !important;
+}
+.call-txt {
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .scrollable-container {
+        bottom: 2%;
+        padding: 15px 10px 15px;
+        width: 92%;
+    }
+
+    .scrollable-item {
+        gap: 0px;
+    }
+
+    .scrollable-item img {
+        width: 15px;
+        height: 15px;
+    }
+    .call-txt {
+        font-size: 12px;
+    }
+    .scrollable-container {
+        display: flex;
+        justify-content: space-around;
+    }
+}

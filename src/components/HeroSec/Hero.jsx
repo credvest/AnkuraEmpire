@@ -7,7 +7,11 @@ const Hero = () => {
     return (
         <div className="hero" style={{ backgroundImage: `url(${bgImage})` }}>
             <div className="hero-box hero-box1">
-                <img src={iconImage} alt="Icon" className="hero-icon1" />
+                <img
+                    src={iconImage}
+                    alt="empire logo icon"
+                    className="hero-icon1"
+                />
             </div>
 
             <div className="hero-box hero-box2">

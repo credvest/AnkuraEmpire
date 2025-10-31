@@ -1,0 +1,112 @@
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.popup-container {
+    background: rgba(18, 36, 54, 0.9);
+    width: 400px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    animation: fadeIn 0.3s ease-in-out;
+    position: relative;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: linear-gradient(
+        90deg,
+        rgba(18, 36, 54, 0.9),
+        rgba(98, 76, 48, 0.7),
+        rgba(251, 153, 37, 1)
+    );
+}
+
+.popup-logo {
+    width: 80px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.popup-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.popup-close:hover {
+    color: #ffffff;
+}
+
+.popup-form {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    gap: 15px;
+    background: #051f33;
+}
+
+.popup-input {
+    padding: 8px 8px;
+    border: 1px solid #ccc;
+    color: rgba(251, 153, 37, 1);
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s ease;
+    border: 1px solid #fb9925;
+    background: transparent;
+}
+
+.popup-input:focus {
+    border-color: rgb(200, 124, 32);
+}
+
+.popup-submit {
+    background: #fb9925;
+    width: 33%;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.popup-submit:hover {
+    background: rgb(154, 99, 32);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .popup-container {
+        width: 90%;
+    }
+}

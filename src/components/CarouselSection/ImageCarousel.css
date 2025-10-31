@@ -113,7 +113,7 @@
     font-weight: 500;
 }
 .arrow-class {
-    width: 22px;
+    width: 42px;
     height: 44px;
 }
 .caro-head-part {
@@ -123,6 +123,9 @@
 }
 
 @media (max-width: 768px) {
+    .carousel-section {
+        padding-top: 10px;
+    }
     .carousel-images {
         height: 185px;
     }
@@ -139,8 +142,8 @@
         margin-top: 16px;
     }
     .carosel-heading {
-        font-size: 18px;
-        padding-left: 24px;
+        font-size: 17px;
+
         text-align: left;
         line-height: 40px;
         font-weight: 400;

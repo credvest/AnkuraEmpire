@@ -42,3 +42,13 @@
 .demand-text1 {
     font-size: 40px;
 }
+
+@media (max-width: 768px) {
+    .demand-text {
+        font-size: 12px;
+    }
+
+    .demand-text1 {
+        font-size: 18px;
+    }
+}

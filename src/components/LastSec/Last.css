@@ -1,0 +1,45 @@
+.last-main-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: "Open Sans", sans-serif;
+    background: linear-gradient(
+        90deg,
+        rgba(251, 153, 37, 1),
+        rgba(98, 76, 48, 0.7),
+        rgba(18, 36, 54, 0.9)
+    );
+}
+
+.last-left {
+    color: white;
+    font-size: 14px;
+}
+
+.last-right {
+    display: flex;
+    gap: 20px;
+}
+
+.last-right a {
+    text-decoration: none;
+    color: white;
+    transition: color 0.3s ease;
+}
+
+.last-right a:hover {
+    color: #fb9925;
+}
+@media (max-width: 768px) {
+    .last-main-container {
+        text-align: center;
+        padding: 5px 20px;
+        font-size: 8px;
+    }
+    .last-left {
+        font-size: 8px;
+    }
+}

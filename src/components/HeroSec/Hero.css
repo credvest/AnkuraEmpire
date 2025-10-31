@@ -60,3 +60,18 @@
     font-weight: 600;
     font-family: "Poppins", sans-serif;
 }
+
+@media (max-width: 768px) {
+    .hero-box2 {
+        margin-left: 0px;
+    }
+    .hero-title {
+        font-size: 18px;
+    }
+    .hero-subtitle {
+        font-size: 30px;
+    }
+    .hero-box1 {
+        justify-content: center;
+    }
+}

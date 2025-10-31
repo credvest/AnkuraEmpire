@@ -1,134 +1,153 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./Signature.css";
-import sig1 from "../../assets/images/sig1.png";
-import sig2 from "../../assets/images/sig2.png";
-import sig3 from "../../assets/images/sig3.jpg";
-import sig4 from "../../assets/images/sig4.png";
-import sig5 from "../../assets/images/sig5.jpg";
-import sig6 from "../../assets/images/sig6.jpg";
+
+import img1 from "../../assets/images/Limited.webp";
+import img2 from "../../assets/images/Newyork.webp";
+import img3 from "../../assets/images/Expansive.webp";
+import img4 from "../../assets/images/Condo.webp";
+import img5 from "../../assets/images/Location.webp";
+import img6 from "../../assets/images/Vaastu.webp";
 
 const Signature = () => {
-    const boxes = [
+    const images = [
         {
-            id: 1,
-            img: sig1,
-            overlay: "Text 1",
-            belowText: "Below 1",
+            src: img1,
+            title: "Limited Edition Residences",
+            paragraph: "Exclusivity designed for the privileged few.",
+            alt: "Close-up of a modern high-rise building exterior with staggered balconies and a light-colored facade.",
         },
         {
-            id: 2,
-            img: sig2,
-            overlay: "Text 2",
-            belowText: "Below 2",
+            src: img2,
+            title: "New York-Inspired Sophistication",
+            paragraph:
+                "High ceilings, airy layouts, and natural light in abundance.",
+            alt: "Luxury master bedroom with integrated glass walk-in closet and warm lighting.",
         },
         {
-            id: 3,
-            img: sig3,
-            overlay: "Text 3",
-            belowText: "Below 3",
+            src: img3,
+            title: "Expansive Sun Decks",
+            paragraph:
+                "Designed for relaxation and entertainment with stunning views.",
+            alt: "Contemporary living and dining area in soft white tones with skyline views through tall glass windows.",
         },
         {
-            id: 4,
-            img: sig4,
-            overlay: "Text 4",
-            belowText: "Below 4",
+            src: img4,
+            title: "Condominium-Styled Comfort",
+            paragraph: "Perfectly balancing privacy and modern living.",
+            alt: "Elegant living and dining area with marble floors, a wall-mounted TV, and large windows overlooking the city.",
         },
         {
-            id: 5,
-            img: sig5,
-            overlay: "Text 5",
-            belowText: "Below 5",
+            src: img5,
+            title: "Prime Whitefield Location",
+            paragraph:
+                "Close to IT corridors, top schools, and healthcare facilities.",
+            alt: "Aerial view of a modern high-rise apartment building with a rooftop pool, surrounded by expansive green lawn.",
         },
         {
-            id: 6,
-            img: sig6,
-            overlay: "Text 6",
-            belowText: "Below 6",
+            src: img6,
+            title: "Vastu-Compliant Designs",
+            paragraph:
+                "Close to IT corridors, top schools, and healthcare facilities.",
+            alt: "Elegant bedroom featuring a modern light fixture, built-in desk, and sliding glass doors with an outside view.",
         },
     ];
 
-    const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+    const [index, setIndex] = useState(6);
+    const [isTransitioning, setIsTransitioning] = useState(false);
+    const [itemsPerSlide, setItemsPerSlide] = useState(3);
+    const trackRef = useRef(null);
 
-    useEffect(() => {
-        const handleResize = () => {
-            setIsMobile(window.innerWidth < 768);
-        };
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
-
-    const cloneCount = isMobile ? 1 : 3;
-    const slideWidth = isMobile ? 420 : 440; // fixed width + gap
-
-    const [currentIndex, setCurrentIndex] = useState(cloneCount);
-    const [transition, setTransition] = useState(true);
-
-    const trackRef = useRef();
-
-    const clonesStart = boxes.slice(-cloneCount);
-    const clonesEnd = boxes.slice(0, cloneCount);
-    const slides = [...clonesStart, ...boxes, ...clonesEnd];
-
-    const nextSlide = () => {
-        setTransition(true);
-        setCurrentIndex((prev) => prev + cloneCount);
+    const updateItemsPerSlide = () => {
+        if (window.innerWidth <= 768) {
+            setItemsPerSlide(1);
+        } else {
+            setItemsPerSlide(3);
+        }
     };
 
-    const prevSlide = () => {
-        setTransition(true);
-        setCurrentIndex((prev) => prev - cloneCount);
+    useEffect(() => {
+        updateItemsPerSlide();
+        window.addEventListener("resize", updateItemsPerSlide);
+        return () => window.removeEventListener("resize", updateItemsPerSlide);
+    }, []);
+
+    const displayImages = [...images, ...images, ...images];
+
+    const handleNext = () => {
+        if (isTransitioning) return;
+        setIsTransitioning(true);
+        setIndex((prev) => prev + itemsPerSlide);
+    };
+
+    const handlePrev = () => {
+        if (isTransitioning) return;
+        setIsTransitioning(true);
+        setIndex((prev) => prev - itemsPerSlide);
     };
 
     const handleTransitionEnd = () => {
-        if (currentIndex === slides.length - cloneCount) {
-            setTransition(false);
-            setCurrentIndex(cloneCount);
-        }
-        if (currentIndex === 0) {
-            setTransition(false);
-            setCurrentIndex(boxes.length);
+        setIsTransitioning(false);
+        if (index >= images.length * 2) {
+            setIndex((prev) => prev - images.length);
+        } else if (index < images.length) {
+            setIndex((prev) => prev + images.length);
         }
     };
 
     return (
-        <div className="signature-container">
-            <div className="signature-heading">
-                <h2>Signature Slider</h2>
-            </div>
+        <div className="signature-section">
+            <div className="signature-header">
+                <div className="sig-main-head">
+                    <div className="sig-line"></div>
+                </div>
 
-            <div className="slider-container">
-                <button className="arrow left-arrow" onClick={prevSlide}>
-                    &lt;
+                <p>Signature Highlights</p>
+                <div className="sig-main-head1">
+                    <div className="sig-line1"></div>
+                </div>
+            </div>
+            <div className="signature-slider">
+                <button className="arrow left" onClick={handlePrev}>
+                    &#10094;
                 </button>
 
-                <div className="slider-viewport">
+                <div className="slider-window">
                     <div
-                        className="slider-track"
                         ref={trackRef}
+                        className={`slider-track ${
+                            isTransitioning ? "transition" : ""
+                        }`}
                         style={{
                             transform: `translateX(-${
-                                currentIndex * slideWidth
-                            }px)`,
-                            transition: transition
-                                ? "transform 0.5s ease-in-out"
-                                : "none",
+                                (index * 100) / itemsPerSlide
+                            }%)`,
                         }}
                         onTransitionEnd={handleTransitionEnd}
                     >
-                        {slides.map((box, index) => (
-                            <div key={index} className="slider-box">
+                        {displayImages.map((item, i) => (
+                            <div
+                                className="slide"
+                                key={i}
+                                style={{ flex: `0 0 ${100 / itemsPerSlide}%` }}
+                            >
                                 <div className="image-container">
-                                    <img src={box.img} alt={`Box ${box.id}`} />
-                                    <div className="overlay">{box.overlay}</div>
+                                    <img src={item.src} alt={item.alt} />
+                                    <div className="overlay-text">
+                                        {item.title}
+                                    </div>
                                 </div>
-                                <p className="below-text">{box.belowText}</p>
+                                <div className="sli-text-content">
+                                    <p className="image-paragraph">
+                                        {item.paragraph}
+                                    </p>
+                                </div>
                             </div>
                         ))}
                     </div>
                 </div>
 
-                <button className="arrow right-arrow" onClick={nextSlide}>
-                    &gt;
+                <button className="arrow right" onClick={handleNext}>
+                    &#10095;
                 </button>
             </div>
         </div>

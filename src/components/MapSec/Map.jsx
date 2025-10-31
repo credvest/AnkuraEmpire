@@ -7,8 +7,8 @@ const faqData = [
     {
         question: "IT Hubs",
         answers: [
-            { time: "10 MINS", place: "The Bangalore School" },
-            { time: "21 MINS", place: "Vydehi School of Excellence" },
+            { time: "22 MINS", place: "EPIP Zone Whitefield" },
+            { time: "18 MINS", place: "Prasad Tech Park" },
         ],
     },
     {
@@ -52,10 +52,8 @@ const Map = () => {
             <div className="main-content">
                 <div className="map-section">
                     <iframe
-                        title="Google Map"
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019712258928!2d-122.41941508468164!3d37.77492927975995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085814d8d2fdfcf%3A0x3e2a6f0c6e4c8c1a!2sSan+Francisco%2C+CA!5e0!3m2!1sen!2sus!4v1695964956709!5m2!1sen!2sus"
-                        width="681px"
-                        height="565px"
+                        title="Ankura Empire Living Location"
+                        src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3887.996969577017!2d77.75995907507648!3d12.97204538734333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTLCsDU4JzE5LjQiTiA3N8KwNDUnNDUuMSJF!5e0!3m2!1sen!2sin!4v1761820291116!5m2!1sen!2sin"
                         style={{ border: 0 }}
                         allowFullScreen=""
                         loading="lazy"

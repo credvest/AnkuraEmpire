@@ -1,41 +1,150 @@
 .main-container {
+    background-color: #051f33;
+    padding: 60px 0 60px;
+}
+.craftcontainer {
     width: 80%;
     margin: 0 auto;
     display: flex;
-    gap: 20px; /* minimum gap */
+    gap: 60px; /* minimum gap */
+    color: white;
 }
 
-.left-side,
-.right-side {
-    flex: 1; /* equal width */
-}
-
-.left-side {
+.craleftside {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    width: 45%;
 }
 
-.left-side h2 {
-    margin-bottom: 12px;
+.craftheading {
+    font-size: 50px;
+    line-height: 60px;
+    text-transform: uppercase;
+    font-family: "Poppins", sans-serif;
+    margin-bottom: 40px;
+}
+.craftpara1 {
+    font-size: 16px;
+    font-family: "Montserrat", sans-serif;
+    margin-bottom: 42px;
 }
 
-.left-side p {
-    margin-bottom: 10px;
+.craftpara2,
+.mobcp {
+    font-size: 16px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    margin-bottom: 37px;
 }
 
-.left-side button {
-    padding: 10px 20px;
-    border: none;
-    background-color: #007bff;
-    color: white;
-    border-radius: 6px;
-    cursor: pointer;
+.crarightside {
+    width: auto;
+    display: flex;
+}
+.craftline1 {
+    width: 9px;
+    height: 145px;
+    background-color: #fb9925;
+    margin-right: 10px;
+    position: relative;
+    top: -20px;
+}
+.craftline2 {
+    width: 145px;
+    height: 9px;
+    background-color: #fb9925;
+    margin-top: 10px;
+    align-self: flex-end;
+    position: relative;
+    right: -20px;
+}
+.crarightimgdiv {
+    display: flex;
+    flex-direction: column;
 }
 
-.right-side img {
-    width: 100%;
-    height: auto;
+.crarightimgdiv img {
+    width: auto;
+    height: 480px;
     display: block;
-    border-radius: 8px;
+    border-top-right-radius: 200px;
+}
+.craftbtn,
+.mobbtn {
+    width: 200px;
+    border-radius: 45px;
+    background-color: #fb9925;
+    padding: 10px 20px;
+    cursor: pointer;
+    border: none;
+}
+.craftbtnicon {
+    width: 10px;
+    height: 10px;
+    margin-left: 10px;
+}
+.mobcp,
+.mobbtn {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .craftcontainer {
+        width: 90%;
+        gap: 40px;
+        flex-direction: column;
+    }
+    .craftheading {
+        font-size: 18px;
+        line-height: 50px;
+        margin-bottom: 30px;
+    }
+    .crarightside {
+        width: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .craleftside {
+        width: 100%;
+        text-align: center;
+    }
+    .crarightimgdiv {
+        width: 100%;
+    }
+    .crarightimgdiv img {
+        height: 250px;
+        width: 100%;
+        margin-bottom: 40px;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+    }
+    .craftpara1 {
+        font-size: 12px;
+        line-height: 16px;
+        margin-bottom: 10px;
+    }
+    .craftline1 {
+        display: none;
+    }
+    .craftline2 {
+        display: none;
+    }
+    .craftpara2,
+    .craftbtn {
+        display: none;
+    }
+    .mobcp,
+    .mobbtn {
+        display: block;
+        text-align: center;
+        font-size: 12px;
+    }
+    .main-container {
+        padding: 40px 0 40px;
+    }
 }

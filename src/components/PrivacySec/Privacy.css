@@ -1,0 +1,46 @@
+.privacy-container {
+    margin: auto;
+    padding: 80px 20px 80px;
+    font-family: Arial, sans-serif;
+    background-color: #051f33;
+    max-width: 100%;
+}
+
+.main-heading {
+    font-size: 36px;
+    color: white;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.sub-heading {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin-top: 20px;
+}
+
+.privacy-text {
+    font-size: 16px;
+    color: white;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+ul {
+    margin-left: 20px;
+}
+
+ul li {
+    font-size: 16px;
+    color: white;
+}
+
+a {
+    color: blue;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}

@@ -1,32 +1,22 @@
-import Navbar from "./components/NavbarSec/Navbar";
-import Hero from "./components/HeroSec/Hero";
-import Form from "./components/FormSec/Form";
-import CondStyle from "./components/ConSec/CondStyle";
-import Demand from "./components/DemandSec/Demand";
-import Amenities from "./components/AmenitiesSec/Amenities";
-import ImageCarousel from "./components/CarouselSection/ImageCarousel";
-import Map from "./components/MapSec/Map";
-import Footer from "./components/FooterSec/Footer";
-import Signature from "./components/SignatureSec/Signature";
-import Crafted from "./components/CraftedSec/Crafted";
+import All from "./All";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import Privacy from "./components/PrivacySec/Privacy";
+import Terms from "./components/TermSec/Terms";
+import Cookies from "./components/CookieSec/Cookies";
+
+// import Thankyou from "./components/ThankYouSec/Thankyou";
 
 function App() {
     return (
-        <>
-            {/* <Navbar />
-            <Hero /> */}
-            {/* <Form /> */}
-
-            {/* <CondStyle /> */}
-
-            {/* <Crafted /> */}
-            {/* <Signature /> */}
-            {/* <Demand /> */}
-            {/* <Amenities /> */}
-            {/* <ImageCarousel />
-            <Map /> */}
-            <Footer />
-        </>
+        <Router>
+            <Routes>
+                <Route path="/" element={<All />} />
+                {/* <Route path="/thank-you" element={<Thankyou />} /> */}
+                <Route path="/privacy-policy" element={<Privacy />} />
+                <Route path="/cookies-policy" element={<Cookies />} />
+                <Route path="/users-policy" element={<Terms />} />
+            </Routes>
+        </Router>
     );
 }
 
