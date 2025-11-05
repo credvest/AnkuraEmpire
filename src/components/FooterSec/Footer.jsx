@@ -13,11 +13,13 @@ const Footer = () => {
         contact: "",
     });
 
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const { name, email, contact } = formData;
 
@@ -45,18 +47,55 @@ const Footer = () => {
             return;
         }
 
-        // ✅ Valid input, log values
-        console.log("Name:", trimmedName);
-        console.log("Email:", trimmedEmail);
-        console.log("Contact:", trimmedContact);
-        alert("Form submitted successfully!");
+        setIsSubmitting(true);
 
-        // ✅ Reset form fields
-        setFormData({
-            name: "",
-            email: "",
-            contact: "",
-        });
+        try {
+            // Get UTM params from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const utmSource = urlParams.get("utm_source") || "Website";
+            const utmMedium = urlParams.get("utm_medium") || "Website";
+
+            // Salesforce endpoint
+            const url = new URL(
+                "https://credvestindiapriavtelimited.my.salesforce-sites.com/ld/leadToSf"
+            );
+
+            // Append data as query params
+            url.searchParams.append("lastName", trimmedName);
+            url.searchParams.append("email", trimmedEmail);
+            url.searchParams.append("mobile", trimmedContact);
+            url.searchParams.append("project", "Ankuraa Empire Living");
+            url.searchParams.append("source", utmSource);
+            url.searchParams.append("subsource", utmMedium);
+
+            // Send to Salesforce
+            await fetch(url, {
+                method: "POST",
+                mode: "no-cors",
+            });
+
+            console.log("✅ Data sent to Salesforce:", {
+                name: trimmedName,
+                email: trimmedEmail,
+                contact: trimmedContact,
+                utmSource,
+                utmMedium,
+            });
+
+            alert("Form submitted successfully!");
+
+            // Reset form
+            setFormData({
+                name: "",
+                email: "",
+                contact: "",
+            });
+        } catch (error) {
+            console.error("❌ Error sending data to Salesforce:", error);
+            alert("Failed to submit form. Please try again.");
+        }
+
+        setIsSubmitting(false);
     };
 
     return (
@@ -69,7 +108,7 @@ const Footer = () => {
                 <div className="footer-left">
                     <img
                         src={LeftImage}
-                        alt="Left"
+                        alt="Ankuraa Empire Living logo"
                         className="empire living icon"
                     />
                     <p className="foopara1">Contact us to begin </p>
@@ -90,6 +129,7 @@ const Footer = () => {
                             +91 7259351279
                         </a>
                     </div>
+
                     <div className="email-section">
                         <h3 className="fooAdd3">Email</h3>
                         <a
@@ -99,10 +139,11 @@ const Footer = () => {
                             contact@ankuraagroup.com
                         </a>
                     </div>
+
                     <div className="bottom-icon-section1">
                         <img
                             src={IconImage}
-                            alt="Icon"
+                            alt="Ankuraa Group Icon"
                             className="bottom-icon"
                         />
                     </div>
@@ -138,7 +179,9 @@ const Footer = () => {
                         />
 
                         <div className="submit-section">
-                            <button type="submit">Submit</button>
+                            <button type="submit" disabled={isSubmitting}>
+                                {isSubmitting ? "Submitting..." : "Submit"}
+                            </button>
                             <div className="icons">
                                 <a
                                     href="https://www.instagram.com/empireliving_by_ankuraa?igsh=NzJvNGF2MDN2dWp2="
@@ -164,7 +207,7 @@ const Footer = () => {
                     <div className="bottom-icon-section">
                         <img
                             src={IconImage}
-                            alt="ankuraa group icon"
+                            alt="Ankuraa group icon"
                             className="bottom-icon"
                         />
                     </div>

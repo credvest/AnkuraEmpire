@@ -9,6 +9,8 @@ const Popup = ({ visible, onClose }) => {
         phone: "",
     });
 
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
     if (!visible) return null;
 
     const handleOverlayClick = (e) => {
@@ -19,7 +21,7 @@ const Popup = ({ visible, onClose }) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         const { name, email, phone } = formData;
@@ -44,21 +46,57 @@ const Popup = ({ visible, onClose }) => {
             return;
         }
 
-        // Log values
-        console.log("Name:", name);
-        console.log("Email:", email);
-        console.log("Phone:", phone);
+        setIsSubmitting(true);
 
-        alert("Form submitted successfully!");
+        try {
+            // Get UTM params if available
+            const urlParams = new URLSearchParams(window.location.search);
+            const utmSource = urlParams.get("utm_source") || "Website";
+            const utmMedium = urlParams.get("utm_medium") || "Website";
 
-        // Clear form fields
-        setFormData({
-            name: "",
-            email: "",
-            phone: "",
-        });
+            // Salesforce endpoint
+            const url = new URL(
+                "https://credvestindiapriavtelimited.my.salesforce-sites.com/ld/leadToSf"
+            );
 
-        onClose();
+            // Append form data
+            url.searchParams.append("lastName", name);
+            url.searchParams.append("email", email);
+            url.searchParams.append("mobile", phone);
+            url.searchParams.append("project", "Ankuraa Empire Living");
+            url.searchParams.append("source", utmSource);
+            url.searchParams.append("subsource", utmMedium);
+
+            // Send data to Salesforce
+            await fetch(url, {
+                method: "POST",
+                mode: "no-cors",
+            });
+
+            console.log("✅ Data sent to Salesforce:", {
+                name,
+                email,
+                phone,
+                utmSource,
+                utmMedium,
+            });
+
+            alert("Form submitted successfully!");
+
+            // Reset form
+            setFormData({
+                name: "",
+                email: "",
+                phone: "",
+            });
+
+            onClose();
+        } catch (error) {
+            console.error("❌ Error sending data to Salesforce:", error);
+            alert("Failed to submit form. Please try again.");
+        }
+
+        setIsSubmitting(false);
     };
 
     return (
@@ -96,8 +134,12 @@ const Popup = ({ visible, onClose }) => {
                         onChange={handleChange}
                         required
                     />
-                    <button type="submit" className="popup-submit">
-                        Submit
+                    <button
+                        type="submit"
+                        className="popup-submit"
+                        disabled={isSubmitting}
+                    >
+                        {isSubmitting ? "Submitting..." : "Submit"}
                     </button>
                 </form>
             </div>

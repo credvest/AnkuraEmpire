@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./Form.css";
 import iconImage from "../../assets/images/locationIcon.svg";
-import Popup from "../PopupSec/Popup"; // ✅ Import Popup
+import Popup from "../PopupSec/Popup";
 
 const Form = () => {
     const [showPopup, setShowPopup] = useState(false);
@@ -11,23 +11,21 @@ const Form = () => {
         contact: "",
     });
 
-    // ✅ Handle input change
+    // Handle input change
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData({ ...formData, [name]: value });
     };
 
-    // ✅ Handle submit with validation
-    const handleSubmit = (e) => {
+    // Handle submit with validation and Salesforce send
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const { name, email, contact } = formData;
 
-        // Trim inputs
         const trimmedName = name.trim();
         const trimmedEmail = email.trim();
         const trimmedContact = contact.trim();
 
-        // Validation rules
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         const contactPattern = /^[0-9]{10}$/;
 
@@ -46,22 +44,38 @@ const Form = () => {
             return;
         }
 
-        // ✅ All validations passed
-        const cleanedData = {
+        // ✅ Salesforce submission data
+        const sfData = {
             name: trimmedName,
             email: trimmedEmail,
-            contact: trimmedContact,
+            phone: trimmedContact,
+            project: "Ankura Empire Living",
+            source: "Website",
+            subSource: "Landing Page",
         };
 
-        console.log("Form Data:", cleanedData);
-        alert("Form submitted successfully!");
+        try {
+            const response = await fetch(
+                "https://credvestindiapriavtelimited.my.salesforce-sites.com/ld/leadToSf",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(sfData),
+                }
+            );
 
-        // ✅ Reset form fields
-        setFormData({
-            name: "",
-            email: "",
-            contact: "",
-        });
+            if (response.ok) {
+                alert("Form submitted successfully!");
+                setFormData({ name: "", email: "", contact: "" });
+            } else {
+                alert("Something went wrong. Please try again later.");
+            }
+        } catch (error) {
+            console.error("Salesforce submission error:", error);
+            alert("Failed to connect. Please check your network.");
+        }
     };
 
     return (
@@ -140,10 +154,9 @@ const Form = () => {
                             <div className="line"></div>
                         </div>
 
-                        {/* Book site visit button */}
                         <button
                             className="book-btn"
-                            onClick={() => setShowPopup(true)} // ✅ Open popup
+                            onClick={() => setShowPopup(true)}
                         >
                             Book my site visit
                         </button>
@@ -151,7 +164,7 @@ const Form = () => {
                 </div>
             </div>
 
-            {/* ✅ Popup appears when button is clicked */}
+            {/* Popup */}
             <Popup visible={showPopup} onClose={() => setShowPopup(false)} />
         </div>
     );
