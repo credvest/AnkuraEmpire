@@ -10,72 +10,78 @@ const Form = () => {
         email: "",
         contact: "",
     });
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
-    // Handle input change
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData({ ...formData, [name]: value });
     };
 
-    // Handle submit with validation and Salesforce send
     const handleSubmit = async (e) => {
         e.preventDefault();
         const { name, email, contact } = formData;
 
-        const trimmedName = name.trim();
-        const trimmedEmail = email.trim();
-        const trimmedContact = contact.trim();
-
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        const contactPattern = /^[0-9]{10}$/;
-
-        let errorMessage = "";
-
-        if (!trimmedName || !trimmedEmail || !trimmedContact) {
-            errorMessage = "Please fill all required fields.";
-        } else if (!emailPattern.test(trimmedEmail)) {
-            errorMessage = "Please enter a valid email address.";
-        } else if (!contactPattern.test(trimmedContact)) {
-            errorMessage = "Please enter a valid 10-digit contact number.";
-        }
-
-        if (errorMessage) {
-            alert(errorMessage);
+        // Validation
+        if (!name.trim()) {
+            alert("Please enter your name");
             return;
         }
 
-        // ✅ Salesforce submission data
-        const sfData = {
-            name: trimmedName,
-            email: trimmedEmail,
-            phone: trimmedContact,
-            project: "Ankura Empire Living",
-            source: "Website",
-            subSource: "Landing Page",
-        };
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            alert("Please enter a valid email address");
+            return;
+        }
+
+        const contactPattern = /^[0-9]{10}$/;
+        if (!contactPattern.test(contact)) {
+            alert("Please enter a valid 10-digit contact number");
+            return;
+        }
+
+        setIsSubmitting(true);
 
         try {
-            const response = await fetch(
-                "https://credvestindiapriavtelimited.my.salesforce-sites.com/ld/leadToSf",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(sfData),
-                }
+            // ✅ Get UTM params if available
+            const urlParams = new URLSearchParams(window.location.search);
+            const utmSource = urlParams.get("utm_source") || "Website";
+            const utmMedium = urlParams.get("utm_medium") || "Website";
+
+            // ✅ Salesforce endpoint
+            const url = new URL(
+                "https://credvestindiapriavtelimited.my.salesforce-sites.com/ld/leadToSf"
             );
 
-            if (response.ok) {
-                alert("Form submitted successfully!");
-                setFormData({ name: "", email: "", contact: "" });
-            } else {
-                alert("Something went wrong. Please try again later.");
-            }
+            // ✅ Append form data as query params
+            url.searchParams.append("lastName", name);
+            url.searchParams.append("email", email);
+            url.searchParams.append("mobile", contact);
+            url.searchParams.append("project", "Ankuraa Empire Living");
+            url.searchParams.append("source", utmSource);
+            url.searchParams.append("subsource", utmMedium);
+
+            // ✅ Send data to Salesforce
+            await fetch(url, {
+                method: "POST",
+                mode: "no-cors",
+            });
+
+            console.log("✅ Data sent to Salesforce:", {
+                name,
+                email,
+                contact,
+                utmSource,
+                utmMedium,
+            });
+
+            alert("Form submitted successfully!");
+            setFormData({ name: "", email: "", contact: "" });
         } catch (error) {
-            console.error("Salesforce submission error:", error);
-            alert("Failed to connect. Please check your network.");
+            console.error("❌ Error sending data to Salesforce:", error);
+            alert("Failed to submit form. Please try again.");
         }
+
+        setIsSubmitting(false);
     };
 
     return (
@@ -93,13 +99,13 @@ const Form = () => {
                     </div>
 
                     <div className="left-div orange-text">
-                        <p className="form-para3">
-                            2.5, 3 & 3.5 BHK apartments
-                        </p>
+                        <p className="form-para3">3 & 3.5 BHK apartments</p>
                         <p className="form-para4">
                             limited edition new York style residence
                         </p>
-                        <p className="form-para5">starts @ ₹1.72 Cr*</p>
+                        <p className="form-para5">
+                            starts @ ₹1.99 Cr* at Hope Farm.
+                        </p>
                     </div>
 
                     <div className="left-div icon-text">
@@ -143,8 +149,12 @@ const Form = () => {
                                 maxLength="10"
                                 required
                             />
-                            <button type="submit" className="submit-btn">
-                                Submit
+                            <button
+                                type="submit"
+                                className="submit-btn"
+                                disabled={isSubmitting}
+                            >
+                                {isSubmitting ? "Submitting..." : "Submit"}
                             </button>
                         </form>
 
