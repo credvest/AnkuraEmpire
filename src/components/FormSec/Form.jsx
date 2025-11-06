@@ -91,7 +91,7 @@ const Form = () => {
                 <div className="left-side">
                     <div className="left-div white-text">
                         <p className="form-para1">Welcome to</p>
-                        <p className="form-para2">EMPIRE LIVING</p>
+                        <p className="form-para2">PRISTINE PARK</p>
                         <p className="form-para1">
                             New York-Inspired Condominium-Style Living in
                             Whitefield
@@ -99,12 +99,12 @@ const Form = () => {
                     </div>
 
                     <div className="left-div orange-text">
-                        <p className="form-para3">3 & 3.5 BHK apartments</p>
+                        <p className="form-para3">3 & 3.5 BHK</p>
                         <p className="form-para4">
-                            limited edition new York style residence
+                            limited edition new York style residences
                         </p>
                         <p className="form-para5">
-                            starts @ ₹1.99 Cr* at Hope Farm.
+                            starting @ ₹1.99 Cr* at Hope Farm.
                         </p>
                     </div>
 

@@ -37,7 +37,7 @@ const Scroll = () => {
 
                 <div className="scrollable-item">
                     <a
-                        href="https://api.whatsapp.com/send?text=Hi, I want to know more about Prisitne Park Whitefield.!&phone=+91 7259351279"
+                        href="https://api.whatsapp.com/send?text=Hi, I want to know more about Pristine Park Whitefield.!&phone=+91 7259351279"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="call-link"
