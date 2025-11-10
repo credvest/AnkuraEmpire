@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./Footer.css";
 import BackgroundImage from "../../assets/images/foobg.png";
-import LeftImage from "../../assets/images/ankuLogo.png";
+import LeftImage from "../../assets/images/Pristine.png";
 import IconImage from "../../assets/images/ankuraGrp.png";
 import InstaIcon from "../../assets/images/inst.svg";
 import FacebookIcon from "../../assets/images/fb.svg";
@@ -108,8 +108,8 @@ const Footer = () => {
                 <div className="footer-left">
                     <img
                         src={LeftImage}
-                        alt="Ankuraa Empire Living logo"
-                        className="empire living icon"
+                        alt="Pristine park logo"
+                        className="empire-living-icon"
                     />
                     <p className="foopara1">Contact us to begin </p>
                     <p className="margin-bottom-large">

@@ -127,6 +127,10 @@
     font-family: "Montserrat", sans-serif;
     text-transform: capitalize;
 }
+.empire-living-icon {
+    width: 180px;
+    height: auto;
+}
 .bottom-icon-section {
     width: 100%;
     display: flex;
