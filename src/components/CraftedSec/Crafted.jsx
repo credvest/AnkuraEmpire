@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./Crafted.css";
-import sampleImg from "../../assets/images/crafted.png";
+import sampleImg from "../../assets/images/crafted.webp";
 import buttonIcon from "../../assets/images/ArrIcon.svg";
 import Popup from "../PopupSec/Popup"; // ✅ import your popup
 

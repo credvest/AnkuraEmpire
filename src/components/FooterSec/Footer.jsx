@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./Footer.css";
-import BackgroundImage from "../../assets/images/foobg.png";
+import BackgroundImage from "../../assets/images/foobg.webp";
 import LeftImage from "../../assets/images/prilogo.png";
 import IconImage from "../../assets/images/ankuraGrp.png";
 import InstaIcon from "../../assets/images/inst.svg";

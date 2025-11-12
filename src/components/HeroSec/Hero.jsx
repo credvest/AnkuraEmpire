@@ -1,6 +1,6 @@
 import React from "react";
 import "./Hero.css";
-import bgImage from "../../assets/images/hero1bg.png";
+import bgImage from "../../assets/images/hero1bg.webp";
 import iconImage from "../../assets/images/Prilogo.png";
 
 const Hero = () => {

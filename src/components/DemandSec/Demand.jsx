@@ -1,6 +1,6 @@
 import React from "react";
 import "./Demand.css";
-import backgroundImage from "../../assets/images/demand1.png";
+import backgroundImage from "../../assets/images/demand1.webp";
 const CondStyle = () => {
     return (
         <div
