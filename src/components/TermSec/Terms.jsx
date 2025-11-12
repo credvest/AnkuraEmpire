@@ -16,11 +16,10 @@ const Terms = () => {
 
                 <p className="terms-sub-heading">1. Use of Content</p>
                 <p className="terms-text">
-                    All content on this website, including text, images, and
-                    designs, is the property of Grahm Marketing Management
-                    L.L.C-FZ. Any use of our content for purposes other than
-                    personal or non-commercial use, without our explicit written
-                    permission, is strictly prohibited.
+                    Conduct yourself with decorum. Activities such as malicious
+                    intent, spamming, or any actions that may compromise the
+                    integrity of our website or infringe upon the experience of
+                    other users are strictly prohibited.
                 </p>
 
                 <p className="terms-sub-heading">2. User Conduct</p>
@@ -70,7 +69,7 @@ const Terms = () => {
                     our website if you violate these terms or engage in any
                     activity that compromises our services.
                 </p>
-                <p className="terms-sub-heading">8. Limitation of Liability</p>
+                {/* <p className="terms-sub-heading">8. Limitation of Liability</p>
                 <p className="terms-text">
                     To the fullest extent permitted by law, Grahm Marketing
                     Management L.L.C-FZ shall not be liable for any direct,
@@ -81,21 +80,21 @@ const Terms = () => {
                 <p className="terms-text">
                     These Terms of Service shall be governed by and construed in
                     accordance with the laws of the United Arab Emirates.
-                </p>
+                </p> */}
 
                 <p className="terms-sub-heading">8. Contact Us</p>
                 <p className="terms-text">
                     For inquiries or clarification, feel free to write to us at:
                     <a
-                        href="mailto:info@grahmmarketing.com
+                        href="mailto:contact@ankuraagroup.com
 "
                     >
-                        info@grahmmarketing.com
+                        contact@ankuraagroup.com
                     </a>
                 </p>
 
                 <p className="terms-text">
-                    Thank you for choosing Grahm Marketing Management L.L.C-FZ.
+                    Thank you for choosing Pristine park.
                 </p>
             </div>
             <Last />

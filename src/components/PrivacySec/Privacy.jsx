@@ -10,13 +10,9 @@ const Privacy = () => {
             <div className="privacy-container">
                 <p className="main-heading">Privacy Policy</p>
                 <p className="privacy-text">
-                    Grahm Marketing Management L.L.C-FZ is committed to
-                    protecting your privacy. This Privacy Policy explains how
-                    your personal information is collected and used. By
-                    accessing or using our services, you signify that you have
-                    read, understood, and agree to our collection, storage, use,
-                    and disclosure of your personal information as described in
-                    this policy and our terms of service.
+                    Empire Living is committed to protecting your privacy. This
+                    Privacy Policy explains how your personal information is
+                    collected and used.
                 </p>
                 <p className="privacy-text">
                     By accessing or using our services, you signify that you
@@ -116,23 +112,20 @@ const Privacy = () => {
                     </li>
                     <li>
                         <b>Company:</b> When this policy mentions "Company,"
-                        "we," "us," or "our," it refers to Grahm Marketing
-                        Management L.L.C-FZ, Office No. 8, 4th floor, R308
-                        Building, Khalid Bin Al Waleed Road, Burjuman, Dubai,
-                        United Arab Emirates is responsible for your information
-                        under this Privacy Policy.
+                        "we," "us," or "our," it refers to Empire Living, which
+                        is responsible for your information under this Privacy
+                        Policy.
                     </li>
                     <li>
-                        <b>Country:</b> Where Grahm Marketing Management
-                        L.L.C-FZ or the owners/founders of Grahm Marketing
-                        Management L.L.C-FZ are based, in this case, is United
-                        Arab Emirates
+                        <b>Country:</b> where Empire Living or the
+                        owners/founders of Empire Living are based, in this
+                        case, is India.
                     </li>
                     <li>
-                        <b>Customer:</b> Refers to the company, organisation or
-                        person that signs up to use the Grahm Marketing
-                        Management L.L.C-FZ Service to manage the relationships
-                        with your consumers or service users.
+                        <b>Customer:</b> refers to the company, organization, or
+                        person that signs up to use the Empire Living Service to
+                        manage the relationships with your consumers or service
+                        users.
                     </li>
                     <li>
                         <b>Device:</b> Any internet-connected device such as a
@@ -149,10 +142,9 @@ const Privacy = () => {
                         connected to the Internet.
                     </li>
                     <li>
-                        <b>Personnel:</b> Refers to those individuals who are
-                        employed by Grahm Marketing Management L.L.C-FZ or are
-                        under contract to perform a service on behalf of one of
-                        the parties.
+                        <b>Personnel:</b> refers to individuals employed by
+                        Empire Living or under contract to perform a service on
+                        behalf of one of the parties.
                     </li>
                     <li>
                         <b>Personal Data:</b> Any information that directly,
@@ -162,9 +154,9 @@ const Privacy = () => {
                         person.
                     </li>
                     <li>
-                        <b>Service:</b> Refers to the service provided by Grahm
-                        Marketing Management L.L.C-FZ as described in the
-                        relative terms and on this platform.
+                        <b>Service:</b> refers to the service provided by Empire
+                        Living as described in the relative terms and on this
+                        platform.
                     </li>
                     <li>
                         <b>Third-party service:</b> Refers to advertisers,
@@ -175,13 +167,13 @@ const Privacy = () => {
                     <li>
                         <b>Website:</b>
                         <a href="#">
-                            Grahm Marketing Management L.L.C-FZ, which can be
-                            accessed via this URL:
+                            PRISTINE PARK,which can be accessed via this
+                            URL:https://ankuraapristinepark.com/
                         </a>
                     </li>
                     <li>
-                        <b>You:</b> A person or entity that is registered with
-                        Grahm Marketing Management L.L.C-FZ to use the Services.
+                        <b>You:</b> a person or entity that is registered with
+                        PRISTINE PARK to use the Services.
                     </li>
                 </ul>
 
@@ -189,7 +181,7 @@ const Privacy = () => {
                 <p className="privacy-text">
                     Do get in touch if you have any questions via email:
                     <a href="mailto:info@grahmmarketing.com">
-                        info@grahmmarketing.com
+                        contact@ankuraagroup.com
                     </a>
                 </p>
             </div>

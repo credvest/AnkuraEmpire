@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./Footer.css";
 import BackgroundImage from "../../assets/images/foobg.png";
-import LeftImage from "../../assets/images/Pristine.png";
+import LeftImage from "../../assets/images/prilogo.png";
 import IconImage from "../../assets/images/ankuraGrp.png";
 import InstaIcon from "../../assets/images/inst.svg";
 import FacebookIcon from "../../assets/images/fb.svg";
@@ -117,9 +117,6 @@ const Footer = () => {
                     </p>
 
                     <h3 className="fooAdd">Address</h3>
-                    <p className="foopara2">
-                        Ankuraa Empire Living, Vijayanagara,
-                    </p>
                     <p className="foopara2">Immadihalli Main Rd, Whitefield,</p>
                     <p className="foopara2">Bengaluru, Karnataka 560067</p>
 
