@@ -104,7 +104,7 @@ const Form = () => {
                             limited edition new York style residences
                         </p>
                         <p className="form-para5">
-                            starting @ ₹1.99 Cr* at Hope Farm.
+                            starting @ ₹1.75 Cr* at Hope Farm.
                         </p>
                     </div>
 
