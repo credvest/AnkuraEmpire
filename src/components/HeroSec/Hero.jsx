@@ -16,9 +16,9 @@ const Hero = () => {
 
             <div className="hero-box hero-box2">
                 <p className="hero-title">Own the Unparalleled</p>
-                <p className="hero-subtitle">
-                    L I M I T E D  E D I T I O N  L U X U R Y
-                </p>
+
+                <p className="hero-subtitle">LIMITED EDITION</p>
+                <p className="hero-subtitle">LUXURY</p>
             </div>
         </div>
     );
