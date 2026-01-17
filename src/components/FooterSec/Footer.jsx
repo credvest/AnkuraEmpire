@@ -19,84 +19,194 @@ const Footer = () => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
+    // const handleSubmit = async (e) => {
+    //     e.preventDefault();
+    //     const { name, email, contact } = formData;
+
+    //     // Trim inputs
+    //     const trimmedName = name.trim();
+    //     const trimmedEmail = email.trim();
+    //     const trimmedContact = contact.trim();
+
+    //     // Validation patterns
+    //     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    //     const contactPattern = /^[0-9]{10}$/;
+
+    //     let errorMessage = "";
+
+    //     if (!trimmedName || !trimmedEmail || !trimmedContact) {
+    //         errorMessage = "Please fill all required fields.";
+    //     } else if (!emailPattern.test(trimmedEmail)) {
+    //         errorMessage = "Please enter a valid email address.";
+    //     } else if (!contactPattern.test(trimmedContact)) {
+    //         errorMessage = "Please enter a valid 10-digit contact number.";
+    //     }
+
+    //     if (errorMessage) {
+    //         alert(errorMessage);
+    //         return;
+    //     }
+
+    //     setIsSubmitting(true);
+
+    //     try {
+    //         // Get UTM params from URL
+    //         const urlParams = new URLSearchParams(window.location.search);
+    //         const utmSource = urlParams.get("utm_source") || "Website";
+    //         const utmMedium = urlParams.get("utm_medium") || "Website";
+
+    //         // Salesforce endpoint
+    //         const url = new URL(
+    //             "https://credvestindiapriavtelimited.my.salesforce-sites.com/ld/leadToSf"
+    //         );
+
+    //         // Append data as query params
+    //         url.searchParams.append("lastName", trimmedName);
+    //         url.searchParams.append("email", trimmedEmail);
+    //         url.searchParams.append("mobile", trimmedContact);
+    //         url.searchParams.append("project", "Ankuraa Empire Living");
+    //         url.searchParams.append("source", utmSource);
+    //         url.searchParams.append("subsource", utmMedium);
+
+    //         // Send to Salesforce
+    //         await fetch(url, {
+    //             method: "POST",
+    //             mode: "no-cors",
+    //         });
+
+    //         console.log("✅ Data sent to Salesforce:", {
+    //             name: trimmedName,
+    //             email: trimmedEmail,
+    //             contact: trimmedContact,
+    //             utmSource,
+    //             utmMedium,
+    //         });
+
+    //         alert("Form submitted successfully!");
+
+    //         // Reset form
+    //         setFormData({
+    //             name: "",
+    //             email: "",
+    //             contact: "",
+    //         });
+    //     } catch (error) {
+    //         console.error("❌ Error sending data to Salesforce:", error);
+    //         alert("Failed to submit form. Please try again.");
+    //     }
+
+    //     setIsSubmitting(false);
+    // };
+
+
+
     const handleSubmit = async (e) => {
-        e.preventDefault();
-        const { name, email, contact } = formData;
+  e.preventDefault();
+  const { name, email, contact } = formData;
 
-        // Trim inputs
-        const trimmedName = name.trim();
-        const trimmedEmail = email.trim();
-        const trimmedContact = contact.trim();
+  // Trim inputs
+  const trimmedName = name.trim();
+  const trimmedEmail = email.trim();
+  const trimmedContact = contact.trim();
 
-        // Validation patterns
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        const contactPattern = /^[0-9]{10}$/;
+  // Validation patterns
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const contactPattern = /^[0-9]{10}$/;
 
-        let errorMessage = "";
+  let errorMessage = "";
 
-        if (!trimmedName || !trimmedEmail || !trimmedContact) {
-            errorMessage = "Please fill all required fields.";
-        } else if (!emailPattern.test(trimmedEmail)) {
-            errorMessage = "Please enter a valid email address.";
-        } else if (!contactPattern.test(trimmedContact)) {
-            errorMessage = "Please enter a valid 10-digit contact number.";
-        }
+  if (!trimmedName || !trimmedEmail || !trimmedContact) {
+    errorMessage = "Please fill all required fields.";
+  } else if (!emailPattern.test(trimmedEmail)) {
+    errorMessage = "Please enter a valid email address.";
+  } else if (!contactPattern.test(trimmedContact)) {
+    errorMessage = "Please enter a valid 10-digit contact number.";
+  }
 
-        if (errorMessage) {
-            alert(errorMessage);
-            return;
-        }
+  if (errorMessage) {
+    alert(errorMessage);
+    return;
+  }
 
-        setIsSubmitting(true);
+  setIsSubmitting(true);
 
-        try {
-            // Get UTM params from URL
-            const urlParams = new URLSearchParams(window.location.search);
-            const utmSource = urlParams.get("utm_source") || "Website";
-            const utmMedium = urlParams.get("utm_medium") || "Website";
+  try {
+    // Get UTM params from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const utmSource = urlParams.get("utm_source") || "Website";
+    const utmMedium = urlParams.get("utm_medium") || "Website";
 
-            // Salesforce endpoint
-            const url = new URL(
-                "https://credvestindiapriavtelimited.my.salesforce-sites.com/ld/leadToSf"
-            );
+    const PROJECT_NAME = "Ankuraa Pristine Park";
+    const CAMPAIGN_SRD = "6967a9a3e1148788575f0220";
 
-            // Append data as query params
-            url.searchParams.append("lastName", trimmedName);
-            url.searchParams.append("email", trimmedEmail);
-            url.searchParams.append("mobile", trimmedContact);
-            url.searchParams.append("project", "Ankuraa Empire Living");
-            url.searchParams.append("source", utmSource);
-            url.searchParams.append("subsource", utmMedium);
+    // 🔹 Sell.do endpoint
+    const url = new URL("https://app.sell.do/api/leads/create");
 
-            // Send to Salesforce
-            await fetch(url, {
-                method: "POST",
-                mode: "no-cors",
-            });
+    // API Key
+    url.searchParams.append(
+      "api_key",
+      "ceb5eccd14485c6a8dd1d5c6e09601b8"
+    );
 
-            console.log("✅ Data sent to Salesforce:", {
-                name: trimmedName,
-                email: trimmedEmail,
-                contact: trimmedContact,
-                utmSource,
-                utmMedium,
-            });
+    // Lead fields
+    url.searchParams.append(
+      "sell_do[form][lead][name]",
+      trimmedName
+    );
+    url.searchParams.append(
+      "sell_do[form][lead][email]",
+      trimmedEmail
+    );
+    url.searchParams.append(
+      "sell_do[form][lead][phone]",
+      trimmedContact
+    );
 
-            alert("Form submitted successfully!");
+    // ✅ Campaign → Project binding
+    url.searchParams.append(
+      "sell_do[campaign][srd]",
+      CAMPAIGN_SRD
+    );
 
-            // Reset form
-            setFormData({
-                name: "",
-                email: "",
-                contact: "",
-            });
-        } catch (error) {
-            console.error("❌ Error sending data to Salesforce:", error);
-            alert("Failed to submit form. Please try again.");
-        }
+    // ✅ Always keep project name (visible in Notes)
+    url.searchParams.append(
+      "sell_do[form][note][content]",
+      `Project Interested: ${PROJECT_NAME} | Source: ${utmSource} | Medium: ${utmMedium}`
+    );
 
-        setIsSubmitting(false);
-    };
+    // Send to Sell.do
+    await fetch(url.toString(), {
+      method: "POST",
+      mode: "no-cors", // required for frontend Sell.do
+    });
+
+    console.log("✅ Data sent to Sell.do:", {
+      name: trimmedName,
+      email: trimmedEmail,
+      contact: trimmedContact,
+      utmSource,
+      utmMedium,
+      project: PROJECT_NAME,
+    });
+
+    alert("Form submitted successfully!");
+
+    // Reset form
+    setFormData({
+      name: "",
+      email: "",
+      contact: "",
+    });
+
+  } catch (error) {
+    console.error("❌ Error sending data to Sell.do:", error);
+    alert("Failed to submit form. Please try again.");
+  }
+
+  setIsSubmitting(false);
+};
+
+
 
     return (
         <div

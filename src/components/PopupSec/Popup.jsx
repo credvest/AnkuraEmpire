@@ -21,83 +21,160 @@ const Popup = ({ visible, onClose }) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
+    // const handleSubmit = async (e) => {
+    //     e.preventDefault();
+
+    //     const { name, email, phone } = formData;
+
+    //     // Name validation
+    //     if (!name.trim()) {
+    //         alert("Please enter your name");
+    //         return;
+    //     }
+
+    //     // Email validation
+    //     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    //     if (!emailPattern.test(email)) {
+    //         alert("Please enter a valid email address");
+    //         return;
+    //     }
+
+    //     // Phone validation (10 digits only)
+    //     const phonePattern = /^[0-9]{10}$/;
+    //     if (!phonePattern.test(phone)) {
+    //         alert("Please enter a valid 10-digit phone number");
+    //         return;
+    //     }
+
+    //     setIsSubmitting(true);
+
+    //     try {
+    //         // Get UTM params if available
+    //         const urlParams = new URLSearchParams(window.location.search);
+    //         const utmSource = urlParams.get("utm_source") || "Website";
+    //         const utmMedium = urlParams.get("utm_medium") || "Website";
+
+    //         // Salesforce endpoint
+    //         const url = new URL(
+    //             "https://credvestindiapriavtelimited.my.salesforce-sites.com/ld/leadToSf"
+    //         );
+
+    //         // Append form data
+    //         url.searchParams.append("lastName", name);
+    //         url.searchParams.append("email", email);
+    //         url.searchParams.append("mobile", phone);
+    //         url.searchParams.append("project", "Ankuraa Empire Living");
+    //         url.searchParams.append("source", utmSource);
+    //         url.searchParams.append("subsource", utmMedium);
+
+    //         // Send data to Salesforce
+    //         await fetch(url, {
+    //             method: "POST",
+    //             mode: "no-cors",
+    //         });
+
+    //         console.log("✅ Data sent to Salesforce:", {
+    //             name,
+    //             email,
+    //             phone,
+    //             utmSource,
+    //             utmMedium,
+    //         });
+
+    //         alert("Form submitted successfully!");
+
+    //         // Reset form
+    //         setFormData({
+    //             name: "",
+    //             email: "",
+    //             phone: "",
+    //         });
+
+    //         onClose();
+    //     } catch (error) {
+    //         console.error("❌ Error sending data to Salesforce:", error);
+    //         alert("Failed to submit form. Please try again.");
+    //     }
+
+    //     setIsSubmitting(false);
+    // };
+
+
     const handleSubmit = async (e) => {
-        e.preventDefault();
+  e.preventDefault();
+  const { name, email, phone } = formData; // make sure formData has 'phone'
 
-        const { name, email, phone } = formData;
+  // --- Validation ---
+  if (!name.trim()) {
+    alert("Please enter your name");
+    return;
+  }
 
-        // Name validation
-        if (!name.trim()) {
-            alert("Please enter your name");
-            return;
-        }
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(email.trim())) {
+    alert("Please enter a valid email address");
+    return;
+  }
 
-        // Email validation
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailPattern.test(email)) {
-            alert("Please enter a valid email address");
-            return;
-        }
+  const phonePattern = /^[0-9]{10}$/;
+  if (!phonePattern.test(phone.trim())) {
+    alert("Please enter a valid 10-digit contact number");
+    return;
+  }
 
-        // Phone validation (10 digits only)
-        const phonePattern = /^[0-9]{10}$/;
-        if (!phonePattern.test(phone)) {
-            alert("Please enter a valid 10-digit phone number");
-            return;
-        }
+  setIsSubmitting(true);
 
-        setIsSubmitting(true);
+  try {
+    // --- UTM params ---
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = params.get("utm_source") || "Website";
+    const utmMedium = params.get("utm_medium") || "Website";
 
-        try {
-            // Get UTM params if available
-            const urlParams = new URLSearchParams(window.location.search);
-            const utmSource = urlParams.get("utm_source") || "Website";
-            const utmMedium = urlParams.get("utm_medium") || "Website";
+    // --- Fixed project values ---
+    const PROJECT_NAME = "Ankuraa Pristine Park";
+    const SRD = "6967a9a3e1148788575f0220";
 
-            // Salesforce endpoint
-            const url = new URL(
-                "https://credvestindiapriavtelimited.my.salesforce-sites.com/ld/leadToSf"
-            );
+    const url = new URL("https://app.sell.do/api/leads/create");
 
-            // Append form data
-            url.searchParams.append("lastName", name);
-            url.searchParams.append("email", email);
-            url.searchParams.append("mobile", phone);
-            url.searchParams.append("project", "Ankuraa Empire Living");
-            url.searchParams.append("source", utmSource);
-            url.searchParams.append("subsource", utmMedium);
+    // --- API key ---
+    url.searchParams.append("api_key", "ceb5eccd14485c6a8dd1d5c6e09601b8");
 
-            // Send data to Salesforce
-            await fetch(url, {
-                method: "POST",
-                mode: "no-cors",
-            });
+    // --- Lead details ---
+    url.searchParams.append("sell_do[form][lead][name]", name.trim());
+    url.searchParams.append("sell_do[form][lead][email]", email.trim());
+    url.searchParams.append("sell_do[form][lead][phone]", phone.trim());
 
-            console.log("✅ Data sent to Salesforce:", {
-                name,
-                email,
-                phone,
-                utmSource,
-                utmMedium,
-            });
+    // --- Bind project SRD ---
+    url.searchParams.append("sell_do[campaign][srd]", SRD);
 
-            alert("Form submitted successfully!");
+    // --- Optional note for tracking ---
+    url.searchParams.append(
+      "sell_do[form][note][content]",
+      `Project: ${PROJECT_NAME} | Source: ${utmSource} | Medium: ${utmMedium}`
+    );
 
-            // Reset form
-            setFormData({
-                name: "",
-                email: "",
-                phone: "",
-            });
+    // --- Send request ---
+    await fetch(url.toString(), {
+      method: "POST",
+      mode: "no-cors",
+    });
 
-            onClose();
-        } catch (error) {
-            console.error("❌ Error sending data to Salesforce:", error);
-            alert("Failed to submit form. Please try again.");
-        }
+    alert("Form submitted successfully!");
 
-        setIsSubmitting(false);
-    };
+    // --- Reset form ---
+    setFormData({ name: "", email: "", phone: "" });
+
+    if (onClose) onClose(); // close modal if applicable
+
+  } catch (error) {
+    console.error("Sell.do error:", error);
+    alert("Failed to submit form. Please try again.");
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
+
 
     return (
         <div className="popup-overlay" onClick={handleOverlayClick}>
